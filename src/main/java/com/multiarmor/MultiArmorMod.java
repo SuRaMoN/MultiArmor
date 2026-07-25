@@ -7,6 +7,7 @@ import net.fabricmc.api.ModInitializer;
 
 import com.multiarmor.effect.ArmorSetEffects;
 import com.multiarmor.item.ModItems;
+import com.multiarmor.item.tool.ModTools;
 
 public class MultiArmorMod implements ModInitializer {
 	public static final String MOD_ID = "multiarmor";
@@ -17,6 +18,7 @@ public class MultiArmorMod implements ModInitializer {
 		LOGGER.info("Initializing MultiArmor");
 
 		ModItems.initialize();
+		ModTools.initialize();
 		ArmorSetEffects.initialize();
 	}
 }

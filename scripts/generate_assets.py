@@ -15,12 +15,21 @@ DATA = os.path.join(ROOT, "src", "main", "resources", "data")
 MC_ID = "minecraft"
 MOD_ID = "multiarmor"
 
-PIECES = ["helmet", "chestplate", "leggings", "boots"]
+ARMOR_PIECES = ["helmet", "chestplate", "leggings", "boots"]
 ARMOR_TAG_BY_PIECE = {
     "helmet": "head_armor",
     "chestplate": "chest_armor",
     "leggings": "leg_armor",
     "boots": "foot_armor",
+}
+
+TOOL_PIECES = ["sword", "pickaxe", "axe", "shovel", "hoe"]
+TOOL_TAG_BY_PIECE = {
+    "sword": "swords",
+    "pickaxe": "pickaxes",
+    "axe": "axes",
+    "shovel": "shovels",
+    "hoe": "hoes",
 }
 
 # name -> (base color, outline color, highlight color, trigger item, repair tag name)
@@ -66,6 +75,11 @@ DISPLAY_NAMES = {
     "chestplate": "Chestplate",
     "leggings": "Leggings",
     "boots": "Boots",
+    "sword": "Sword",
+    "pickaxe": "Pickaxe",
+    "axe": "Axe",
+    "shovel": "Shovel",
+    "hoe": "Hoe",
 }
 
 # --- 16x16 icon silhouettes (list of (x, y) filled pixels) ---------------
@@ -101,11 +115,48 @@ SILHOUETTES = {
     ),
 }
 
+# --- 16x16 tool silhouettes, drawn diagonally like vanilla handheld items --------
 
-def build_icon(piece, base, outline, highlight):
+def diag(length, x0, y0, dx, dy, thickness=1):
+    pixels = []
+    for i in range(length):
+        x, y = x0 + dx * i, y0 + dy * i
+        for t in range(thickness):
+            px, py = x + t, y
+            if 0 <= px < 16 and 0 <= py < 16:
+                pixels.append((px, py))
+    return pixels
+
+
+TOOL_SILHOUETTES = {
+    "sword": (
+        diag(6, 10, 1, -1, 1, thickness=2)  # blade
+        + rect(7, 8, 7, 8)  # crossguard
+        + diag(4, 5, 9, -1, 1, thickness=2)  # handle
+    ),
+    "pickaxe": (
+        rect(2, 13, 3, 4)  # pickaxe head
+        + diag(9, 6, 5, -1, 1, thickness=2)  # handle
+    ),
+    "axe": (
+        rect(8, 13, 2, 6)  # axe head
+        + diag(9, 6, 5, -1, 1, thickness=2)  # handle
+    ),
+    "shovel": (
+        rect(6, 9, 2, 4)  # blade
+        + diag(10, 7, 5, -1, 1, thickness=2)  # handle
+    ),
+    "hoe": (
+        rect(8, 12, 2, 3)  # blade
+        + diag(9, 6, 5, -1, 1, thickness=2)  # handle
+    ),
+}
+
+
+def build_icon(silhouette, base, outline, highlight):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     px = img.load()
-    pixels = set(SILHOUETTES[piece])
+    pixels = set(silhouette)
 
     def is_filled(x, y):
         return (x, y) in pixels
@@ -202,10 +253,16 @@ def main():
             os.makedirs(os.path.dirname(ingot_path), exist_ok=True)
             ingot_icon.save(ingot_path)
 
-        for piece in PIECES:
-            icon = build_icon(piece, base, outline, highlight)
-            item_name = "multiarmor" if name == "multiarmor" else name
-            item_id = f"{item_name}_{piece}" if name == "multiarmor" else f"{name}_{piece}"
+        for piece in ARMOR_PIECES:
+            icon = build_icon(SILHOUETTES[piece], base, outline, highlight)
+            item_id = f"{name}_{piece}"
+            icon_path = os.path.join(ASSETS, "textures", "item", f"{item_id}.png")
+            os.makedirs(os.path.dirname(icon_path), exist_ok=True)
+            icon.save(icon_path)
+
+        for piece in TOOL_PIECES:
+            icon = build_icon(TOOL_SILHOUETTES[piece], base, outline, highlight)
+            item_id = f"{name}_{piece}"
             icon_path = os.path.join(ASSETS, "textures", "item", f"{item_id}.png")
             os.makedirs(os.path.dirname(icon_path), exist_ok=True)
             icon.save(icon_path)
@@ -234,12 +291,31 @@ def main():
 
     # --- Item models + client items + lang -----------------------------
     for name, cfg in SETS.items():
-        item_name_prefix = "multiarmor" if name == "multiarmor" else name
-        for piece in PIECES:
-            item_id = f"{item_name_prefix}_{piece}"
+        for piece in ARMOR_PIECES:
+            item_id = f"{name}_{piece}"
 
             model = {
                 "parent": "minecraft:item/generated",
+                "textures": {"layer0": f"{MOD_ID}:item/{item_id}"},
+            }
+            write_json(os.path.join(ASSETS, "models", "item", f"{item_id}.json"), model)
+
+            client_item = {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"{MOD_ID}:item/{item_id}",
+                }
+            }
+            write_json(os.path.join(ASSETS, "items", f"{item_id}.json"), client_item)
+
+            display = f"{cfg['display']} {DISPLAY_NAMES[piece]}" if name != "multiarmor" else f"MultiArmor {DISPLAY_NAMES[piece]}"
+            lang_en[f"item.{MOD_ID}.{item_id}"] = display
+
+        for piece in TOOL_PIECES:
+            item_id = f"{name}_{piece}"
+
+            model = {
+                "parent": "minecraft:item/handheld",
                 "textures": {"layer0": f"{MOD_ID}:item/{item_id}"},
             }
             write_json(os.path.join(ASSETS, "models", "item", f"{item_id}.json"), model)
@@ -288,6 +364,36 @@ def main():
         f"item.{MOD_ID}.emerald_chestplate": "Smaragdborstplaat",
         f"item.{MOD_ID}.emerald_leggings": "Smaragdbeenkappen",
         f"item.{MOD_ID}.emerald_boots": "Smaragdlaarzen",
+
+        f"item.{MOD_ID}.multiarmor_sword": "MultiArmor Zwaard",
+        f"item.{MOD_ID}.multiarmor_pickaxe": "MultiArmor Pikhouweel",
+        f"item.{MOD_ID}.multiarmor_axe": "MultiArmor Bijl",
+        f"item.{MOD_ID}.multiarmor_shovel": "MultiArmor Schop",
+        f"item.{MOD_ID}.multiarmor_hoe": "MultiArmor Schoffel",
+
+        f"item.{MOD_ID}.fire_sword": "Vuurzwaard",
+        f"item.{MOD_ID}.fire_pickaxe": "Vuurpikhouweel",
+        f"item.{MOD_ID}.fire_axe": "Vuurbijl",
+        f"item.{MOD_ID}.fire_shovel": "Vuurschop",
+        f"item.{MOD_ID}.fire_hoe": "Vuurschoffel",
+
+        f"item.{MOD_ID}.lava_sword": "Lavazwaard",
+        f"item.{MOD_ID}.lava_pickaxe": "Lavapikhouweel",
+        f"item.{MOD_ID}.lava_axe": "Lavabijl",
+        f"item.{MOD_ID}.lava_shovel": "Lavaschop",
+        f"item.{MOD_ID}.lava_hoe": "Lavaschoffel",
+
+        f"item.{MOD_ID}.ice_sword": "IJszwaard",
+        f"item.{MOD_ID}.ice_pickaxe": "IJspikhouweel",
+        f"item.{MOD_ID}.ice_axe": "IJsbijl",
+        f"item.{MOD_ID}.ice_shovel": "IJsschop",
+        f"item.{MOD_ID}.ice_hoe": "IJsschoffel",
+
+        f"item.{MOD_ID}.emerald_sword": "Smaragdzwaard",
+        f"item.{MOD_ID}.emerald_pickaxe": "Smaragdpikhouweel",
+        f"item.{MOD_ID}.emerald_axe": "Smaragdbijl",
+        f"item.{MOD_ID}.emerald_shovel": "Smaragdschop",
+        f"item.{MOD_ID}.emerald_hoe": "Smaragdschoffel",
     })
 
     write_json(os.path.join(ASSETS, "lang", "en_us.json"), lang_en)
@@ -318,11 +424,27 @@ def main():
             "result": {"id": f"{MOD_ID}:multiarmor_{piece}"},
         })
 
+    TOOL_PATTERNS = {
+        "sword": ["X", "X", "I"],
+        "pickaxe": ["XXX", " I ", " I "],
+        "axe": ["XX", "XI", " I"],
+        "shovel": ["X", "I", "I"],
+        "hoe": ["XX", " I", " I"],
+    }
+    for piece, pattern in TOOL_PATTERNS.items():
+        write_json(os.path.join(recipes_dir, f"multiarmor_{piece}.json"), {
+            "type": "minecraft:crafting_shaped",
+            "category": "equipment",
+            "key": {"X": f"{MOD_ID}:multiarmor_ingot", "I": "minecraft:stick"},
+            "pattern": pattern,
+            "result": {"id": f"{MOD_ID}:multiarmor_{piece}"},
+        })
+
     for name, cfg in SETS.items():
         if name == "multiarmor":
             continue
         trigger = cfg["trigger"]
-        for piece in PIECES:
+        for piece in ARMOR_PIECES + TOOL_PIECES:
             write_json(os.path.join(recipes_dir, f"{name}_{piece}.json"), {
                 "type": "minecraft:crafting_shapeless",
                 "category": "equipment",
@@ -335,6 +457,14 @@ def main():
     for piece, tag_name in ARMOR_TAG_BY_PIECE.items():
         values = [f"{MOD_ID}:multiarmor_{piece}"] + [f"{MOD_ID}:{name}_{piece}" for name in SETS if name != "multiarmor"]
         write_json(os.path.join(tags_dir, f"{tag_name}.json"), {"replace": False, "values": values})
+
+    for piece, tag_name in TOOL_TAG_BY_PIECE.items():
+        values = [f"{MOD_ID}:multiarmor_{piece}"] + [f"{MOD_ID}:{name}_{piece}" for name in SETS if name != "multiarmor"]
+        write_json(os.path.join(tags_dir, f"{tag_name}.json"), {"replace": False, "values": values})
+
+    # MultiArmor tools are strong enough to mine everything, like Netherite - this tag stays empty.
+    block_tags_dir = os.path.join(DATA, MOD_ID, "tags", "block")
+    write_json(os.path.join(block_tags_dir, "incorrect_for_multiarmor_tool.json"), {"values": []})
 
     repair_tags_dir = os.path.join(DATA, MOD_ID, "tags", "item")
     write_json(os.path.join(repair_tags_dir, "repairs_multiarmor.json"), {"values": ["multiarmor:multiarmor_ingot"]})

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_pickaxe",
+    "minecraft:flint_and_steel"
+  ],
+  "result": {
+    "id": "multiarmor:fire_pickaxe"
+  }
+}

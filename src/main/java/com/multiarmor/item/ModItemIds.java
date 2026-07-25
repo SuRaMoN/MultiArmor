@@ -44,4 +44,34 @@ public final class ModItemIds {
 	public static final ResourceKey<Item> EMERALD_CHESTPLATE = create("emerald_chestplate");
 	public static final ResourceKey<Item> EMERALD_LEGGINGS = create("emerald_leggings");
 	public static final ResourceKey<Item> EMERALD_BOOTS = create("emerald_boots");
+
+	public static final ResourceKey<Item> MULTIARMOR_SWORD = create("multiarmor_sword");
+	public static final ResourceKey<Item> MULTIARMOR_PICKAXE = create("multiarmor_pickaxe");
+	public static final ResourceKey<Item> MULTIARMOR_AXE = create("multiarmor_axe");
+	public static final ResourceKey<Item> MULTIARMOR_SHOVEL = create("multiarmor_shovel");
+	public static final ResourceKey<Item> MULTIARMOR_HOE = create("multiarmor_hoe");
+
+	public static final ResourceKey<Item> FIRE_SWORD = create("fire_sword");
+	public static final ResourceKey<Item> FIRE_PICKAXE = create("fire_pickaxe");
+	public static final ResourceKey<Item> FIRE_AXE = create("fire_axe");
+	public static final ResourceKey<Item> FIRE_SHOVEL = create("fire_shovel");
+	public static final ResourceKey<Item> FIRE_HOE = create("fire_hoe");
+
+	public static final ResourceKey<Item> LAVA_SWORD = create("lava_sword");
+	public static final ResourceKey<Item> LAVA_PICKAXE = create("lava_pickaxe");
+	public static final ResourceKey<Item> LAVA_AXE = create("lava_axe");
+	public static final ResourceKey<Item> LAVA_SHOVEL = create("lava_shovel");
+	public static final ResourceKey<Item> LAVA_HOE = create("lava_hoe");
+
+	public static final ResourceKey<Item> ICE_SWORD = create("ice_sword");
+	public static final ResourceKey<Item> ICE_PICKAXE = create("ice_pickaxe");
+	public static final ResourceKey<Item> ICE_AXE = create("ice_axe");
+	public static final ResourceKey<Item> ICE_SHOVEL = create("ice_shovel");
+	public static final ResourceKey<Item> ICE_HOE = create("ice_hoe");
+
+	public static final ResourceKey<Item> EMERALD_SWORD = create("emerald_sword");
+	public static final ResourceKey<Item> EMERALD_PICKAXE = create("emerald_pickaxe");
+	public static final ResourceKey<Item> EMERALD_AXE = create("emerald_axe");
+	public static final ResourceKey<Item> EMERALD_SHOVEL = create("emerald_shovel");
+	public static final ResourceKey<Item> EMERALD_HOE = create("emerald_hoe");
 }

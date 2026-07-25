@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_pickaxe",
+    "multiarmor:fire_pickaxe",
+    "multiarmor:lava_pickaxe",
+    "multiarmor:ice_pickaxe",
+    "multiarmor:emerald_pickaxe"
+  ]
+}

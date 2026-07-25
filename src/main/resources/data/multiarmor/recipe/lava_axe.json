@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_axe",
+    "minecraft:lava_bucket"
+  ],
+  "result": {
+    "id": "multiarmor:lava_axe"
+  }
+}

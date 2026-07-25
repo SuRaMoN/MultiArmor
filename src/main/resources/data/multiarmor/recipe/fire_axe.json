@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_axe",
+    "minecraft:flint_and_steel"
+  ],
+  "result": {
+    "id": "multiarmor:fire_axe"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_hoe",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "multiarmor:emerald_hoe"
+  }
+}

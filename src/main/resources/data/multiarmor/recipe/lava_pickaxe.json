@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_pickaxe",
+    "minecraft:lava_bucket"
+  ],
+  "result": {
+    "id": "multiarmor:lava_pickaxe"
+  }
+}

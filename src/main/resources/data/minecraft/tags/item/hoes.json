@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_hoe",
+    "multiarmor:fire_hoe",
+    "multiarmor:lava_hoe",
+    "multiarmor:ice_hoe",
+    "multiarmor:emerald_hoe"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_sword",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "multiarmor:ice_sword"
+  }
+}

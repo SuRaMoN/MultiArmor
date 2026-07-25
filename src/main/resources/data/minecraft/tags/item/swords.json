@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_sword",
+    "multiarmor:fire_sword",
+    "multiarmor:lava_sword",
+    "multiarmor:ice_sword",
+    "multiarmor:emerald_sword"
+  ]
+}
