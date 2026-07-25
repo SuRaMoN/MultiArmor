@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "multiarmor",
+	"version": "${version}",
+	"name": "MultiArmor",
+	"description": "Combine everyday items with a base MultiArmor set to forge powerful, glowing themed armor - Fire Armor from Flint and Steel, Lava Armor from a Lava Bucket, and more!",
+	"authors": [
+		"You"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/multiarmor/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.multiarmor.MultiArmorMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "multiarmor:fire"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "multiarmor:fire"
+      }
+    ]
+  }
+}

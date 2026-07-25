@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_leggings",
+    "multiarmor:fire_leggings",
+    "multiarmor:lava_leggings",
+    "multiarmor:ice_leggings",
+    "multiarmor:emerald_leggings"
+  ]
+}

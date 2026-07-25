@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "multiarmor:multiarmor_chestplate",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "multiarmor:emerald_chestplate"
+  }
+}

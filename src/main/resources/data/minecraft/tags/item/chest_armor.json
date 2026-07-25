@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_chestplate",
+    "multiarmor:fire_chestplate",
+    "multiarmor:lava_chestplate",
+    "multiarmor:ice_chestplate",
+    "multiarmor:emerald_chestplate"
+  ]
+}

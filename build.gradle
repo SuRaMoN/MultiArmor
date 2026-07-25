@@ -1,0 +1,72 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Automatically provisions a Java 25 toolchain (via the foojay resolver plugin)
+	// even if your system JDK is older, so `./gradlew build` works out of the box.
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	withSourcesJar()
+}
+
+// Copies the built mod jar into the local Minecraft install's mods folder, removing any
+// previously published multiarmor jar first. Run with: ./gradlew publishToMods
+tasks.register('publishToMods') {
+	group = 'multiarmor'
+	description = 'Builds the mod and copies it into ~/.minecraft/mods, replacing any previous MultiArmor jar.'
+	dependsOn tasks.named('jar')
+
+	def modsDir = file("${System.getProperty('user.home')}/.minecraft/mods")
+
+	doLast {
+		modsDir.mkdirs()
+		modsDir.listFiles(new FilenameFilter() {
+			boolean accept(File dir, String name) {
+				return name.toLowerCase().startsWith('multiarmor') && name.endsWith('.jar')
+			}
+		})?.each { it.delete() }
+
+		def builtJar = tasks.named('jar').get().archiveFile.get().asFile
+		copy {
+			from builtJar
+			into modsDir
+		}
+		logger.lifecycle("Published ${builtJar.name} to ${modsDir}")
+	}
+}

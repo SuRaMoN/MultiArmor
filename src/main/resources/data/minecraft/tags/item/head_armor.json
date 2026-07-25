@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "multiarmor:multiarmor_helmet",
+    "multiarmor:fire_helmet",
+    "multiarmor:lava_helmet",
+    "multiarmor:ice_helmet",
+    "multiarmor:emerald_helmet"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "item.multiarmor.multiarmor_ingot": "MultiArmor Ingot",
+  "item.multiarmor.multiarmor_helmet": "MultiArmor Helm",
+  "item.multiarmor.multiarmor_chestplate": "MultiArmor Borstplaat",
+  "item.multiarmor.multiarmor_leggings": "MultiArmor Beenkappen",
+  "item.multiarmor.multiarmor_boots": "MultiArmor Laarzen",
+  "item.multiarmor.fire_helmet": "Vuurhelm",
+  "item.multiarmor.fire_chestplate": "Vuurborstplaat",
+  "item.multiarmor.fire_leggings": "Vuurbeenkappen",
+  "item.multiarmor.fire_boots": "Vuurlaarzen",
+  "item.multiarmor.lava_helmet": "Lavahelm",
+  "item.multiarmor.lava_chestplate": "Lavaborstplaat",
+  "item.multiarmor.lava_leggings": "Lavabeenkappen",
+  "item.multiarmor.lava_boots": "Lavalaarzen",
+  "item.multiarmor.ice_helmet": "IJshelm",
+  "item.multiarmor.ice_chestplate": "IJsborstplaat",
+  "item.multiarmor.ice_leggings": "IJsbeenkappen",
+  "item.multiarmor.ice_boots": "IJslaarzen",
+  "item.multiarmor.emerald_helmet": "Smaragdhelm",
+  "item.multiarmor.emerald_chestplate": "Smaragdborstplaat",
+  "item.multiarmor.emerald_leggings": "Smaragdbeenkappen",
+  "item.multiarmor.emerald_boots": "Smaragdlaarzen"
+}
