@@ -33,6 +33,7 @@ public final class ArmorSetEffects {
 			int lavaPieces = countPieces(player, ModItems.LAVA_HELMET, ModItems.LAVA_CHESTPLATE, ModItems.LAVA_LEGGINGS, ModItems.LAVA_BOOTS);
 			int icePieces = countPieces(player, ModItems.ICE_HELMET, ModItems.ICE_CHESTPLATE, ModItems.ICE_LEGGINGS, ModItems.ICE_BOOTS);
 			int emeraldPieces = countPieces(player, ModItems.EMERALD_HELMET, ModItems.EMERALD_CHESTPLATE, ModItems.EMERALD_LEGGINGS, ModItems.EMERALD_BOOTS);
+			int bedrockPieces = countPieces(player, ModItems.BEDROCK_HELMET, ModItems.BEDROCK_CHESTPLATE, ModItems.BEDROCK_LEGGINGS, ModItems.BEDROCK_BOOTS);
 
 			if (firePieces > 0 || lavaPieces > 0) {
 				give(player, MobEffects.FIRE_RESISTANCE, 0);
@@ -52,6 +53,14 @@ public final class ArmorSetEffects {
 
 			if (emeraldPieces == 4) {
 				give(player, MobEffects.ABSORPTION, 0);
+			}
+
+			if (bedrockPieces > 0) {
+				give(player, MobEffects.RESISTANCE, 0);
+			}
+
+			if (bedrockPieces == 4) {
+				give(player, MobEffects.HEALTH_BOOST, 2);
 			}
 		}
 	}

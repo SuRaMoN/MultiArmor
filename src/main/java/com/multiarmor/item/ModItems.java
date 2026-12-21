@@ -72,6 +72,12 @@ public final class ModItems {
 	public static final Item EMERALD_LEGGINGS = armorPiece(ModItemIds.EMERALD_LEGGINGS, ModArmorMaterials.EMERALD_ARMOR, ArmorType.LEGGINGS, ModArmorMaterials.EMERALD_BASE_DURABILITY);
 	public static final Item EMERALD_BOOTS = armorPiece(ModItemIds.EMERALD_BOOTS, ModArmorMaterials.EMERALD_ARMOR, ArmorType.BOOTS, ModArmorMaterials.EMERALD_BASE_DURABILITY);
 
+	// ---- Bedrock Armor (MultiArmor + Bedrock) ----
+	public static final Item BEDROCK_HELMET = armorPiece(ModItemIds.BEDROCK_HELMET, ModArmorMaterials.BEDROCK_ARMOR, ArmorType.HELMET, ModArmorMaterials.BEDROCK_BASE_DURABILITY);
+	public static final Item BEDROCK_CHESTPLATE = armorPiece(ModItemIds.BEDROCK_CHESTPLATE, ModArmorMaterials.BEDROCK_ARMOR, ArmorType.CHESTPLATE, ModArmorMaterials.BEDROCK_BASE_DURABILITY);
+	public static final Item BEDROCK_LEGGINGS = armorPiece(ModItemIds.BEDROCK_LEGGINGS, ModArmorMaterials.BEDROCK_ARMOR, ArmorType.LEGGINGS, ModArmorMaterials.BEDROCK_BASE_DURABILITY);
+	public static final Item BEDROCK_BOOTS = armorPiece(ModItemIds.BEDROCK_BOOTS, ModArmorMaterials.BEDROCK_ARMOR, ArmorType.BOOTS, ModArmorMaterials.BEDROCK_BASE_DURABILITY);
+
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register(tab -> tab.accept(MULTIARMOR_INGOT));
@@ -101,6 +107,11 @@ public final class ModItems {
 			tab.accept(EMERALD_CHESTPLATE);
 			tab.accept(EMERALD_LEGGINGS);
 			tab.accept(EMERALD_BOOTS);
+
+			tab.accept(BEDROCK_HELMET);
+			tab.accept(BEDROCK_CHESTPLATE);
+			tab.accept(BEDROCK_LEGGINGS);
+			tab.accept(BEDROCK_BOOTS);
 		});
 	}
 }

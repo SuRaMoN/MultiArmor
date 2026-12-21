@@ -44,5 +44,14 @@
   "item.multiarmor.emerald_pickaxe": "Smaragdpikhouweel",
   "item.multiarmor.emerald_axe": "Smaragdbijl",
   "item.multiarmor.emerald_shovel": "Smaragdschop",
-  "item.multiarmor.emerald_hoe": "Smaragdschoffel"
+  "item.multiarmor.emerald_hoe": "Smaragdschoffel",
+  "item.multiarmor.bedrock_helmet": "Gesteentebedhelm",
+  "item.multiarmor.bedrock_chestplate": "Gesteentebedborstplaat",
+  "item.multiarmor.bedrock_leggings": "Gesteentebedbeenkappen",
+  "item.multiarmor.bedrock_boots": "Gesteentebedlaarzen",
+  "item.multiarmor.bedrock_sword": "Gesteentebedzwaard",
+  "item.multiarmor.bedrock_pickaxe": "Gesteentebedpikhouweel",
+  "item.multiarmor.bedrock_axe": "Gesteentebedbijl",
+  "item.multiarmor.bedrock_shovel": "Gesteentebedschop",
+  "item.multiarmor.bedrock_hoe": "Gesteentebedschoffel"
 }

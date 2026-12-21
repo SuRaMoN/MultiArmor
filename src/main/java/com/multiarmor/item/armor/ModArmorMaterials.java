@@ -147,4 +147,27 @@ public final class ModArmorMaterials {
 			REPAIRS_EMERALD_ARMOR,
 			EMERALD_KEY
 	);
+
+	// ---------------------------------------------------------------------
+	// Bedrock Armor - upgraded from MultiArmor using Bedrock.
+	// Grants Resistance while worn, and Health Boost while wearing the full set.
+	// ---------------------------------------------------------------------
+	public static final int BEDROCK_BASE_DURABILITY = 60;
+	public static final TagKey<Item> REPAIRS_BEDROCK_ARMOR = repairTag("repairs_bedrock_armor");
+	public static final ResourceKey<EquipmentAsset> BEDROCK_KEY = assetKey("bedrock");
+	public static final ArmorMaterial BEDROCK_ARMOR = new ArmorMaterial(
+			BEDROCK_BASE_DURABILITY,
+			Map.of(
+					ArmorType.HELMET, 4,
+					ArmorType.CHESTPLATE, 10,
+					ArmorType.LEGGINGS, 8,
+					ArmorType.BOOTS, 4
+			),
+			20,
+			SoundEvents.ARMOR_EQUIP_NETHERITE,
+			4.0F,
+			0.15F,
+			REPAIRS_BEDROCK_ARMOR,
+			BEDROCK_KEY
+	);
 }

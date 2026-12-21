@@ -45,6 +45,11 @@ public final class ModItemIds {
 	public static final ResourceKey<Item> EMERALD_LEGGINGS = create("emerald_leggings");
 	public static final ResourceKey<Item> EMERALD_BOOTS = create("emerald_boots");
 
+	public static final ResourceKey<Item> BEDROCK_HELMET = create("bedrock_helmet");
+	public static final ResourceKey<Item> BEDROCK_CHESTPLATE = create("bedrock_chestplate");
+	public static final ResourceKey<Item> BEDROCK_LEGGINGS = create("bedrock_leggings");
+	public static final ResourceKey<Item> BEDROCK_BOOTS = create("bedrock_boots");
+
 	public static final ResourceKey<Item> MULTIARMOR_SWORD = create("multiarmor_sword");
 	public static final ResourceKey<Item> MULTIARMOR_PICKAXE = create("multiarmor_pickaxe");
 	public static final ResourceKey<Item> MULTIARMOR_AXE = create("multiarmor_axe");
@@ -74,4 +79,10 @@ public final class ModItemIds {
 	public static final ResourceKey<Item> EMERALD_AXE = create("emerald_axe");
 	public static final ResourceKey<Item> EMERALD_SHOVEL = create("emerald_shovel");
 	public static final ResourceKey<Item> EMERALD_HOE = create("emerald_hoe");
+
+	public static final ResourceKey<Item> BEDROCK_SWORD = create("bedrock_sword");
+	public static final ResourceKey<Item> BEDROCK_PICKAXE = create("bedrock_pickaxe");
+	public static final ResourceKey<Item> BEDROCK_AXE = create("bedrock_axe");
+	public static final ResourceKey<Item> BEDROCK_SHOVEL = create("bedrock_shovel");
+	public static final ResourceKey<Item> BEDROCK_HOE = create("bedrock_hoe");
 }

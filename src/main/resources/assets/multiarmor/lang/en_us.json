@@ -44,5 +44,14 @@
   "item.multiarmor.emerald_axe": "Emerald Armor Axe",
   "item.multiarmor.emerald_shovel": "Emerald Armor Shovel",
   "item.multiarmor.emerald_hoe": "Emerald Armor Hoe",
+  "item.multiarmor.bedrock_helmet": "Bedrock Armor Helmet",
+  "item.multiarmor.bedrock_chestplate": "Bedrock Armor Chestplate",
+  "item.multiarmor.bedrock_leggings": "Bedrock Armor Leggings",
+  "item.multiarmor.bedrock_boots": "Bedrock Armor Boots",
+  "item.multiarmor.bedrock_sword": "Bedrock Armor Sword",
+  "item.multiarmor.bedrock_pickaxe": "Bedrock Armor Pickaxe",
+  "item.multiarmor.bedrock_axe": "Bedrock Armor Axe",
+  "item.multiarmor.bedrock_shovel": "Bedrock Armor Shovel",
+  "item.multiarmor.bedrock_hoe": "Bedrock Armor Hoe",
   "item.multiarmor.multiarmor_ingot": "MultiArmor Ingot"
 }

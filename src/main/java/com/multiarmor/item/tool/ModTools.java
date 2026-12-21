@@ -37,17 +37,23 @@ public final class ModTools {
 
 	private static Item axe(ResourceKey<Item> itemKey, ToolMaterial material) {
 		return ModItems.register(itemKey, settings -> new AxeItem(material, 5.0F, -3.0F, settings),
-				new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+				new Item.Properties()
+						.axe(material, 5.0F, -3.0F)
+						.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 	}
 
 	private static Item shovel(ResourceKey<Item> itemKey, ToolMaterial material) {
 		return ModItems.register(itemKey, settings -> new ShovelItem(material, 1.5F, -3.0F, settings),
-				new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+				new Item.Properties()
+						.shovel(material, 1.5F, -3.0F)
+						.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 	}
 
 	private static Item hoe(ResourceKey<Item> itemKey, ToolMaterial material) {
 		return ModItems.register(itemKey, settings -> new HoeItem(material, 0.0F, -1.0F, settings),
-				new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+				new Item.Properties()
+						.hoe(material, 0.0F, -1.0F)
+						.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 	}
 
 	// ---- Base MultiArmor tools ----
@@ -85,6 +91,13 @@ public final class ModTools {
 	public static final Item EMERALD_SHOVEL = shovel(ModItemIds.EMERALD_SHOVEL, ModToolMaterials.EMERALD);
 	public static final Item EMERALD_HOE = hoe(ModItemIds.EMERALD_HOE, ModToolMaterials.EMERALD);
 
+	// ---- Bedrock tools (MultiArmor tool + Bedrock) ----
+	public static final Item BEDROCK_SWORD = sword(ModItemIds.BEDROCK_SWORD, ModToolMaterials.BEDROCK);
+	public static final Item BEDROCK_PICKAXE = pickaxe(ModItemIds.BEDROCK_PICKAXE, ModToolMaterials.BEDROCK);
+	public static final Item BEDROCK_AXE = axe(ModItemIds.BEDROCK_AXE, ModToolMaterials.BEDROCK);
+	public static final Item BEDROCK_SHOVEL = shovel(ModItemIds.BEDROCK_SHOVEL, ModToolMaterials.BEDROCK);
+	public static final Item BEDROCK_HOE = hoe(ModItemIds.BEDROCK_HOE, ModToolMaterials.BEDROCK);
+
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> {
 			tab.accept(MULTIARMOR_SWORD);
@@ -92,6 +105,7 @@ public final class ModTools {
 			tab.accept(LAVA_SWORD);
 			tab.accept(ICE_SWORD);
 			tab.accept(EMERALD_SWORD);
+			tab.accept(BEDROCK_SWORD);
 		});
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> {
@@ -119,6 +133,11 @@ public final class ModTools {
 			tab.accept(EMERALD_AXE);
 			tab.accept(EMERALD_SHOVEL);
 			tab.accept(EMERALD_HOE);
+
+			tab.accept(BEDROCK_PICKAXE);
+			tab.accept(BEDROCK_AXE);
+			tab.accept(BEDROCK_SHOVEL);
+			tab.accept(BEDROCK_HOE);
 		});
 	}
 }

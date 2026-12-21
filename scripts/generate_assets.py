@@ -68,6 +68,13 @@ SETS = {
         "display": "Emerald Armor",
         "trigger": "minecraft:emerald",
     },
+    "bedrock": {
+        "base": (70, 70, 75),
+        "outline": (20, 20, 22),
+        "highlight": (160, 160, 170),
+        "display": "Bedrock Armor",
+        "trigger": "minecraft:bedrock",
+    },
 }
 
 DISPLAY_NAMES = {
@@ -90,28 +97,31 @@ def rect(x0, x1, y0, y1):
 
 SILHOUETTES = {
     "helmet": (
-        rect(5, 10, 2, 2)
-        + rect(4, 11, 3, 4)
-        + rect(4, 5, 5, 7)
-        + rect(10, 11, 5, 7)
-        + rect(4, 11, 7, 8)
+        rect(5, 10, 1, 1)  # brim
+        + rect(4, 11, 2, 3)
+        + rect(3, 12, 4, 6)  # dome
+        + rect(3, 4, 7, 8)  # cheek guards
+        + rect(11, 12, 7, 8)
+        + rect(5, 10, 8, 9)  # open face
     ),
     "chestplate": (
-        rect(5, 10, 2, 2)
-        + rect(3, 12, 3, 12)
-        + rect(1, 2, 4, 9)
-        + rect(13, 14, 4, 9)
+        rect(5, 10, 1, 1)  # collar
+        + rect(4, 11, 2, 3)  # shoulder pads
+        + rect(3, 12, 4, 12)  # torso plate
+        + rect(1, 2, 5, 10)  # left pauldron
+        + rect(13, 14, 5, 10)  # right pauldron
     ),
     "leggings": (
-        rect(4, 11, 2, 6)
-        + rect(4, 6, 7, 13)
-        + rect(9, 11, 7, 13)
+        rect(4, 11, 1, 1)  # belt
+        + rect(3, 12, 2, 6)  # hips
+        + rect(4, 6, 7, 13)  # left leg
+        + rect(9, 11, 7, 13)  # right leg
     ),
     "boots": (
-        rect(4, 6, 7, 11)
-        + rect(9, 11, 7, 11)
-        + rect(3, 7, 12, 13)
-        + rect(8, 12, 12, 13)
+        rect(4, 6, 5, 10)  # left shin
+        + rect(9, 11, 5, 10)  # right shin
+        + rect(3, 6, 11, 13)  # left foot
+        + rect(9, 12, 11, 13)  # right foot
     ),
 }
 
@@ -130,25 +140,28 @@ def diag(length, x0, y0, dx, dy, thickness=1):
 
 TOOL_SILHOUETTES = {
     "sword": (
-        diag(6, 10, 1, -1, 1, thickness=2)  # blade
-        + rect(7, 8, 7, 8)  # crossguard
-        + diag(4, 5, 9, -1, 1, thickness=2)  # handle
+        diag(4, 2, 13, 1, -1, thickness=2)  # grip
+        + [(5, 7), (6, 8), (7, 9), (8, 10), (9, 11)]  # crossguard
+        + diag(7, 8, 8, 1, -1, thickness=2)  # blade
+        + [(15, 1)]  # tip
     ),
     "pickaxe": (
-        rect(2, 13, 3, 4)  # pickaxe head
+        rect(3, 12, 3, 4)  # head
+        + [(1, 4), (2, 5), (13, 4), (14, 5)]  # curved tips drooping down
         + diag(9, 6, 5, -1, 1, thickness=2)  # handle
     ),
     "axe": (
-        rect(8, 13, 2, 6)  # axe head
-        + diag(9, 6, 5, -1, 1, thickness=2)  # handle
+        rect(8, 13, 2, 7)  # wide blade, touching the handle
+        + diag(8, 6, 6, -1, 1, thickness=2)  # handle
     ),
     "shovel": (
-        rect(6, 9, 2, 4)  # blade
-        + diag(10, 7, 5, -1, 1, thickness=2)  # handle
+        rect(6, 10, 1, 4)  # pan
+        + [(7, 5), (8, 5), (9, 5)]  # pointed tip
+        + diag(8, 6, 6, -1, 1, thickness=2)  # handle
     ),
     "hoe": (
-        rect(8, 12, 2, 3)  # blade
-        + diag(9, 6, 5, -1, 1, thickness=2)  # handle
+        rect(3, 12, 5, 6)  # flat blade, touching the handle
+        + diag(8, 6, 6, -1, 1, thickness=2)  # handle
     ),
 }
 
@@ -175,9 +188,14 @@ def build_icon(silhouette, base, outline, highlight):
     for (x, y) in outline_pixels:
         px[x, y] = (*outline, 255)
 
-    # A couple of highlight sparkle pixels near the top-left of the silhouette for shine.
-    sparkle_candidates = sorted(p for p in pixels if p not in outline_pixels)
-    for (x, y) in sparkle_candidates[:3]:
+    # Light-from-above shading: the topmost interior pixel of every column catches the shine,
+    # like a light source above the item - a cleaner look than scattered sparkle noise.
+    interior = pixels - outline_pixels
+    top_per_column = {}
+    for (x, y) in interior:
+        if x not in top_per_column or y < top_per_column[x]:
+            top_per_column[x] = y
+    for x, y in top_per_column.items():
         px[x, y] = (*highlight, 255)
 
     return img
@@ -222,12 +240,14 @@ def build_equipment_texture(width, height, base, outline, highlight):
         px[0, y] = (*outline, 255)
         px[width - 1, y] = (*outline, 255)
 
-    # sparkle highlight speckles for a shiny, enchanted look
-    for i in range(0, width, 5):
-        for j in range(0, height, 6):
-            if (i + j) % 10 == 0:
-                x, y = min(i + 2, width - 2), min(j + 2, height - 2)
-                px[x, y] = (*highlight, 255)
+    # A single soft diagonal sheen sweeping across the material, like light glinting off metal.
+    band_offset = width // 3
+    for y in range(1, height - 1):
+        x = (y * 2 + band_offset) % width
+        for dx in range(2):
+            xi = x + dx
+            if 1 <= xi < width - 1:
+                px[xi, y] = (*highlight, 255)
 
     return img
 
@@ -394,6 +414,16 @@ def main():
         f"item.{MOD_ID}.emerald_axe": "Smaragdbijl",
         f"item.{MOD_ID}.emerald_shovel": "Smaragdschop",
         f"item.{MOD_ID}.emerald_hoe": "Smaragdschoffel",
+
+        f"item.{MOD_ID}.bedrock_helmet": "Gesteentebedhelm",
+        f"item.{MOD_ID}.bedrock_chestplate": "Gesteentebedborstplaat",
+        f"item.{MOD_ID}.bedrock_leggings": "Gesteentebedbeenkappen",
+        f"item.{MOD_ID}.bedrock_boots": "Gesteentebedlaarzen",
+        f"item.{MOD_ID}.bedrock_sword": "Gesteentebedzwaard",
+        f"item.{MOD_ID}.bedrock_pickaxe": "Gesteentebedpikhouweel",
+        f"item.{MOD_ID}.bedrock_axe": "Gesteentebedbijl",
+        f"item.{MOD_ID}.bedrock_shovel": "Gesteentebedschop",
+        f"item.{MOD_ID}.bedrock_hoe": "Gesteentebedschoffel",
     })
 
     write_json(os.path.join(ASSETS, "lang", "en_us.json"), lang_en)
@@ -472,6 +502,7 @@ def main():
     write_json(os.path.join(repair_tags_dir, "repairs_lava_armor.json"), {"values": ["minecraft:lava_bucket"]})
     write_json(os.path.join(repair_tags_dir, "repairs_ice_armor.json"), {"values": ["minecraft:water_bucket"]})
     write_json(os.path.join(repair_tags_dir, "repairs_emerald_armor.json"), {"values": ["minecraft:emerald"]})
+    write_json(os.path.join(repair_tags_dir, "repairs_bedrock_armor.json"), {"values": ["minecraft:bedrock"]})
 
     print("Done generating MultiArmor assets.")
 

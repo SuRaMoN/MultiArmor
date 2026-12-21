@@ -69,4 +69,13 @@ public final class ModToolMaterials {
 			18,
 			ModArmorMaterials.REPAIRS_EMERALD_ARMOR
 	);
+
+	public static final ToolMaterial BEDROCK = new ToolMaterial(
+			INCORRECT_FOR_MULTIARMOR_TOOL,
+			2500,
+			10.0F,
+			5.0F,
+			20,
+			ModArmorMaterials.REPAIRS_BEDROCK_ARMOR
+	);
 }
